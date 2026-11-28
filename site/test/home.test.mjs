@@ -81,11 +81,10 @@ test("placebo stays off the dashboard", () => {
   assert.doesNotMatch(motion, /placebo/i);
 });
 
-test("jump index lists every experiment", () => {
-  const dialog = home.slice(home.indexOf("<dialog"), home.indexOf("</dialog>"));
-  for (const href of routes) {
-    assert.ok(dialog.includes(`href="${href}"`), href);
-  }
+test("jump index is copied from the cards", () => {
+  assert.match(home, /id="jump-list"><\/ul>/);
+  assert.match(motion, /querySelectorAll\("\.bento \.card"\)/);
+  assert.match(motion, /querySelector\("\.status"\)/);
   assert.match(home, /data-jump/);
   assert.match(css, /\.jump a[\s\S]*min-height:\s*44px/);
   assert.match(motion, /showModal/);
