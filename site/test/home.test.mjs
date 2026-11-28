@@ -54,6 +54,9 @@ test("the header name is not a link back to this page", () => {
   const header = home.slice(home.indexOf("<header"), home.indexOf("</header>"));
   assert.match(header, /<p class="word">/);
   assert.doesNotMatch(header, /<a[^>]*class="word"/);
+  assert.match(header, /aria-label="ai-lab on GitHub"/);
+  assert.match(header, /href="https:\/\/github.com\/rawanaljarazi-create\/ai-lab"/);
+  assert.match(css, /\.github[\s\S]*width:\s*44px/);
 });
 
 test("homepage is dark and sized for a phone", () => {
