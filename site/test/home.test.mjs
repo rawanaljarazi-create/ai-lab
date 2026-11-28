@@ -114,6 +114,16 @@ test("local commands sit in a copyable panel", () => {
   assert.match(motion, /data-copy/);
 });
 
+test("a version switch can drop into v1, v2, and v3", () => {
+  const era = readFileSync(new URL("../era.js", import.meta.url), "utf8");
+  assert.match(home, /data-era="v3"/);
+  assert.match(era, /\/v1\//);
+  assert.match(era, /\/v2\//);
+  assert.match(readFileSync(new URL("../v1/index.html", import.meta.url), "utf8"), /data-era="v1"/);
+  assert.match(readFileSync(new URL("../v2/index.html", import.meta.url), "utf8"), /data-era="v2"/);
+  assert.match(css, /min-height:\s*44px/);
+});
+
 test("detail pages still come home through the shared stylesheet", () => {
   for (const page of ["ios16/index.html", "shellbox/index.html"]) {
     const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
