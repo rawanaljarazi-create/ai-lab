@@ -58,6 +58,23 @@ if (fine && bento) {
 
 const jump = document.querySelector("#jump");
 const query = document.querySelector("#jump-q");
+const jumpList = document.querySelector("#jump-list");
+if (jumpList) {
+  jumpList.replaceChildren(
+    ...[...document.querySelectorAll(".bento .card")].map((card) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = card.getAttribute("href");
+      const name = document.createElement("span");
+      name.textContent = card.querySelector("h2").textContent;
+      const tag = document.createElement("small");
+      tag.textContent = card.querySelector(".status").textContent;
+      link.append(name, tag);
+      item.append(link);
+      return item;
+    }),
+  );
+}
 const rows = [...document.querySelectorAll("#jump-list a")];
 const empty = document.querySelector(".jump-empty");
 
