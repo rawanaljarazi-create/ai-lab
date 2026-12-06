@@ -27,8 +27,9 @@ const releaseJson = JSON.parse(readFileSync(new URL("../vesper/release.json", im
 
 test("ai-lab presents VesperOS as its project", () => {
   assert.match(home, /href="\/vesper\/"/);
-  assert.match(home, /<h2>VesperOS<\/h2>/);
-  assert.match(home, /ai-lab project/);
+  assert.match(home, /class="status">On your machine<\/p>\s*<h2>VesperOS<\/h2>/);
+  assert.match(home, /runs on your machine/);
+  assert.doesNotMatch(home, /ai-lab project/);
   assert.match(home, /Alpine Linux with a Hyprland desktop/);
   const header = home.slice(home.indexOf("<header"), home.indexOf("</header>"));
   assert.match(header, /href="\/vesper\/">VesperOS<\/a>/);
@@ -37,7 +38,9 @@ test("ai-lab presents VesperOS as its project", () => {
 
 test("every VesperOS page names ai-lab and stays on a phone", () => {
   for (const [page, source] of Object.entries(html)) {
-    assert.match(source, /VesperOS, an ai-lab project/, page);
+    assert.match(source, /On your machine/, page);
+    assert.doesNotMatch(source, /Skip to content/, page);
+    assert.doesNotMatch(source, /ai-lab project/i, page);
     assert.match(source, /href="\/"/, page);
     assert.match(source, /viewport-fit=cover/, page);
     assert.match(source, /href="\/vesper\/vesper\.css"/, page);
