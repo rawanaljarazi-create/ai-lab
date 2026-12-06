@@ -1,6 +1,6 @@
 # ai-lab
 
-A folder per experiment. The Vercel site is a dashboard: [Aetherwell](https://ai-lab-zeta-lyart.vercel.app/aetherwell/) is the mesa that was already live, and [Squishy](https://ai-lab-zeta-lyart.vercel.app/squishy/), [Flappy](https://ai-lab-zeta-lyart.vercel.app/flappy/), [Beats](https://ai-lab-zeta-lyart.vercel.app/beats/), [Pixel](https://ai-lab-zeta-lyart.vercel.app/pixel/), [Physics](https://ai-lab-zeta-lyart.vercel.app/physics/), [Typing](https://ai-lab-zeta-lyart.vercel.app/typing/), and [Procursus](https://ai-lab-zeta-lyart.vercel.app/procursus/) ship on that same site.
+A folder per experiment. The Vercel site is a dashboard: [Aetherwell](https://ai-lab-zeta-lyart.vercel.app/aetherwell/) is the mesa that was already live, and [Squishy](https://ai-lab-zeta-lyart.vercel.app/squishy/), [Flappy](https://ai-lab-zeta-lyart.vercel.app/flappy/), [Beats](https://ai-lab-zeta-lyart.vercel.app/beats/), [Pixel](https://ai-lab-zeta-lyart.vercel.app/pixel/), [Physics](https://ai-lab-zeta-lyart.vercel.app/physics/), [Typing](https://ai-lab-zeta-lyart.vercel.app/typing/), and [Procursus](https://ai-lab-zeta-lyart.vercel.app/procursus/) ship on that same site. [VesperOS](https://ai-lab-zeta-lyart.vercel.app/vesper/) is an ai-lab project, an Alpine Linux desktop, and its pages live at `/vesper/`.
 
 ```bash
 npm install
@@ -18,7 +18,7 @@ npm install
 | [`procursus/`](procursus) | Rootless shell using the real Procursus suite 3000 archive. Sileo downloads those packages through apt. | `npm run dev:procursus` |
 | [`shellbox/`](shellbox) | Bridge that draws a Fireworks Mania show inside Garry's Mod. Windows + those two Steam games. | See [`shellbox/README.md`](shellbox/README.md) |
 | [`ios16/`](ios16) | iOS 16.5 in QEMU. The touch window is one Python app for Windows, Linux, and macOS. `Run.bat` does not start it. After boot: `bash ios16/touch/touch.sh` or `ios16\touch\touch.bat`. | See [`ios16/README.md`](ios16/README.md) |
-| [`site/`](site) | Dashboard that Vercel serves at `/`. | `npm run build:site` then `npm run preview:site` |
+| [`site/`](site) | Dashboard that Vercel serves at `/`, including the VesperOS pages at `/vesper/`. | `npm run build:site` then `npm run preview:site` |
 
 `npm run dev` still starts Aetherwell locally.
 
@@ -29,4 +29,4 @@ npm run build:site
 
 `npm test` runs the Node tests, then `python3 ios16/test/test_touch.py`. That test uses the Python standard library. No npm package was added; the only devDependency is still `vite`.
 
-`build:site` writes `dist/` with the dashboard plus `/aetherwell/`, `/squishy/`, `/flappy/`, `/beats/`, `/pixel/`, `/physics/`, `/typing/`, and `/procursus/`. That is what Vercel publishes.
+`build:site` writes `dist/` with the dashboard plus `/aetherwell/`, `/squishy/`, `/flappy/`, `/beats/`, `/pixel/`, `/physics/`, `/typing/`, `/procursus/`, and `/vesper/`. That is what Vercel publishes. The VesperOS download page records the latest stable GitHub release during that build, and falls back to 4.0.9 if GitHub cannot be reached.

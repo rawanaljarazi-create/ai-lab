@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10161c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      name="description"
+      content="VesperOS runs on your machine. An Alpine Linux live system with a Hyprland desktop in dark slate, cool gray, and ice blue."
+    />
+    <title>VesperOS</title>
+    <link rel="icon" href="/vesper/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..720,20..80,0..1;1,9..144,480..640,30..60,1&family=Outfit:wght@340..640&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vesper/vesper.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+    <header class="top">
+      <a class="word" href="/vesper/">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#17202a" />
+          <path fill="#d5e7f6" d="M16 4.5 18.4 13.6 27.5 16 18.4 18.4 16 27.5 13.6 18.4 4.5 16 13.6 13.6z" />
+        </svg>
+        VesperOS
+      </a>
+      <nav aria-label="VesperOS">
+        <a href="/vesper/" aria-current="page">Overview</a>
+        <a href="/vesper/features/">Features</a>
+        <a href="/vesper/download/">Download</a>
+        <a href="/vesper/install/">Install</a>
+        <a href="/vesper/changelog/">Changelog</a>
+        <a class="parent" href="/">ai-lab</a>
+      </nav>
+    </header>
+    <main id="content">
+      <section class="hero">
+        <svg class="emblem" viewBox="0 0 160 160" aria-hidden="true">
+          <path fill="currentColor" d="M80 8 92 68 152 80 92 92 80 152 68 92 8 80 68 68z" />
+        </svg>
+        <p class="mark">On your machine</p>
+        <h1>VesperOS</h1>
+        <p class="lede">
+          An Alpine Linux live system with a Hyprland desktop. The name is the evening star.
+          The screen is dark slate, cool gray, and ice blue.
+        </p>
+        <div class="actions">
+          <a class="button" href="/vesper/download/">Download <span data-vesper-text="version">4.0.9</span></a>
+          <a class="quiet" href="/vesper/install/">Install guide</a>
+        </div>
+      </section>
+
+      <ul class="facts">
+        <li><strong>Alpine</strong> 3.24 base</li>
+        <li><strong>Hyprland</strong> Wayland desktop</li>
+        <li><strong data-vesper-text="version">4.0.9</strong> stable release</li>
+        <li><strong>x86_64</strong> BIOS and UEFI</li>
+      </ul>
+
+      <section class="section" aria-labelledby="about-title">
+        <h2 id="about-title">A desktop from ai-lab</h2>
+        <div class="prose">
+          <p>
+            VesperOS is a project of <a href="/">ai-lab</a>. It boots from a hybrid ISO, signs in to a
+            Hyprland session, and can install itself to a disk with <code>vesper-ctl install</code>.
+            Installed systems update in place with <code>vesper-update</code>, including
+            <code>vesper-update --rollback</code>.
+          </p>
+          <p>
+            The current stable release is
+            <a data-vesper-href="page" href="https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v4.0.9">VesperOS <span data-vesper-text="version">4.0.9</span></a>.
+            The public source is
+            <a href="https://github.com/rawanaljarazi-create/vesper-os">vesper-os</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="highlights-title">
+        <h2 id="highlights-title">On the desktop</h2>
+        <p class="intro">What the stable repository documents. The features page has the rest.</p>
+        <div class="grid two">
+          <a class="card" href="/vesper/features/#desktop">
+            <h3>Hyprland</h3>
+            <p>Waybar, foot, fuzzel, Firefox, and PCManFM. PipeWire for sound. NetworkManager for Wi-Fi.</p>
+            <span class="go">Desktop</span>
+          </a>
+          <a class="card" href="/vesper/install/">
+            <h3>Graphical installer</h3>
+            <p>Install VesperOS from the live session, or run <code>vesper-ctl install</code> in a terminal. UEFI can dual-boot.</p>
+            <span class="go">Install</span>
+          </a>
+          <a class="card" href="/vesper/features/#containers">
+            <h3>Containers</h3>
+            <p>Other systems run beside the host. TTY hotswap opens a container login. Guest apps can use this desktop.</p>
+            <span class="go">Containers</span>
+          </a>
+          <a class="card" href="/vesper/features/#software">
+            <h3>Flatpak and apk</h3>
+            <p>The app store installs Alpine packages and Flatpak apps from Flathub.</p>
+            <span class="go">Software</span>
+          </a>
+          <a class="card" href="/vesper/features/#power">
+            <h3>Power and light</h3>
+            <p>Suspend, power profiles, battery on the bar, Bluetooth audio, a night light, and brightness that is remembered.</p>
+            <span class="go">Power</span>
+          </a>
+          <a class="card" href="/vesper/features/#updates">
+            <h3>Updates</h3>
+            <p>Stable and beta channels. <code>vesper-update</code> keeps the disk, and <code>--rollback</code> returns to an earlier release.</p>
+            <span class="go">Updates</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="colophon">
+      <p class="brand-line">VesperOS. On your machine.</p>
+      <p>
+        <a href="/">ai-lab</a>
+        ·
+        <a href="https://github.com/rawanaljarazi-create/vesper-os">Source</a>
+        ·
+        <a href="https://github.com/rawanaljarazi-create/vesper-os/releases">Releases</a>
+      </p>
+    </footer>
+    <script type="module" src="/vesper/release.mjs"></script>
+  </body>
+</html>

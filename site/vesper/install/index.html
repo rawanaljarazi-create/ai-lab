@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10161c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      name="description"
+      content="Flash, boot, and install VesperOS. Requirements, checksum, live login, and vesper-ctl install."
+    />
+    <title>Install — VesperOS</title>
+    <link rel="icon" href="/vesper/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..720,20..80,0..1;1,9..144,480..640,30..60,1&family=Outfit:wght@340..640&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vesper/vesper.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+    <header class="top">
+      <a class="word" href="/vesper/">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#17202a" />
+          <path fill="#d5e7f6" d="M16 4.5 18.4 13.6 27.5 16 18.4 18.4 16 27.5 13.6 18.4 4.5 16 13.6 13.6z" />
+        </svg>
+        VesperOS
+      </a>
+      <nav aria-label="VesperOS">
+        <a href="/vesper/">Overview</a>
+        <a href="/vesper/features/">Features</a>
+        <a href="/vesper/download/">Download</a>
+        <a href="/vesper/install/" aria-current="page">Install</a>
+        <a href="/vesper/changelog/">Changelog</a>
+        <a class="parent" href="/">ai-lab</a>
+      </nav>
+    </header>
+    <main id="content">
+      <header class="hero">
+        <p class="mark">On your machine</p>
+        <h1>Install</h1>
+        <p class="lede">
+          Download the stable ISO, check the SHA256, boot it, then install to a spare disk.
+          The image is hybrid BIOS and UEFI, x86_64.
+        </p>
+        <div class="actions">
+          <a class="button" href="/vesper/download/">Get the ISO</a>
+        </div>
+      </header>
+
+      <section class="section" aria-labelledby="req-title">
+        <h2 id="req-title">Requirements</h2>
+        <div class="split">
+          <article class="card">
+            <h3>Minimum</h3>
+            <p>64-bit x86_64 dual-core. 2 GB RAM for the live desktop. 4 GB free for a disk install. Legacy BIOS or 64-bit UEFI.</p>
+          </article>
+          <article class="card">
+            <h3>Recommended</h3>
+            <p>Quad-core. 4 GB RAM or more for Firefox. 8 GB or more on an SSD. UEFI, and a Mesa GPU with OpenGL ES 3.0 or Vulkan.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section prose" aria-labelledby="boot-title">
+        <h2 id="boot-title">Before you boot</h2>
+        <p class="callout">
+          Firmware Secure Boot has to be off. The ISO does not ship a signed shim. Legacy BIOS also works.
+        </p>
+        <p>
+          <a href="/vesper/download/">Download the ISO</a> and its <code>.sha256</code> file, then verify:
+        </p>
+        <div class="command">
+          <code id="verify">sha256sum -c vesperos-4.0.9-x86_64.iso.sha256</code>
+          <button type="button" data-copy-target="#verify">Copy</button>
+        </div>
+        <p>Write the image to a USB disk. That replaces the contents of the stick.</p>
+        <ul>
+          <li>Rufus on Windows. If it asks, choose DD Image mode.</li>
+          <li>Balena Etcher.</li>
+          <li>Raspberry Pi Imager, used here only as a USB writer.</li>
+          <li>Ventoy. Copy the ISO onto the stick and pick it from the Ventoy menu. BIOS and UEFI both work.</li>
+          <li>
+            <code>dd</code> on Linux or macOS. Replace <code>sdX</code> with the USB device. This erases that disk.
+          </li>
+        </ul>
+        <div class="command">
+          <code id="dd">sudo dd if=vesperos-4.0.9-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code>
+          <button type="button" data-copy-target="#dd">Copy</button>
+        </div>
+      </section>
+
+      <section class="section prose" aria-labelledby="vm-title">
+        <h2 id="vm-title">Try it in a virtual machine</h2>
+        <p>
+          In VirtualBox or VMware, make a 64-bit Linux machine with 2 GB RAM and 2 CPUs, attach the ISO, and boot.
+          Turn on 3D acceleration when the hypervisor offers it, or choose safe graphics in the GRUB menu.
+        </p>
+        <div class="command">
+          <code id="qemu">qemu-system-x86_64 -m 2048 -smp 2 -cdrom vesperos-4.0.9-x86_64.iso -boot d -vga virtio</code>
+          <button type="button" data-copy-target="#qemu">Copy</button>
+        </div>
+        <p>On a Linux host with <code>/dev/kvm</code>, add <code>-enable-kvm</code>.</p>
+      </section>
+
+      <section class="section prose" aria-labelledby="login-title">
+        <h2 id="login-title">Live session</h2>
+        <dl class="spec">
+          <div>
+            <dt>vesper</dt>
+            <dd>Password <code>vesper</code>. This is the desktop account.</dd>
+          </div>
+          <div>
+            <dt>root</dt>
+            <dd>Password <code>vesper</code>. Change both after you install.</dd>
+          </div>
+        </dl>
+        <p>
+          On the live ISO, greetd signs <code>vesper</code> into Hyprland when a GPU is present.
+          An installed system shows a graphical login in the same evening theme. A headless console,
+          or a virtual machine without a DRM device, stays on a text login. Start the desktop with
+          <code>vesper-ctl desktop start</code>, or <code>vesper-ctl desktop safe</code> for software rendering.
+          The GRUB entry <strong>safe graphics</strong> sets <code>vesper.safe=1</code>.
+        </p>
+        <p>
+          The hostname is <code>vesper</code>. The timezone starts as Asia/Amman and can be changed during install.
+        </p>
+      </section>
+
+      <section class="section prose" aria-labelledby="disk-title">
+        <h2 id="disk-title">Install to disk</h2>
+        <p class="callout">
+          The disk you pick is erased. Use a spare drive or a virtual disk, not the live USB.
+        </p>
+        <p>From the live session, the terminal installer asks for your password through <code>doas</code>:</p>
+        <div class="command">
+          <code id="install-cmd">vesper-ctl install</code>
+          <button type="button" data-copy-target="#install-cmd">Copy</button>
+        </div>
+        <p>
+          The same installer is <code>doas vesper-install</code>. It detects UEFI or BIOS, asks you to pick a disk,
+          then asks you to type that device path before it writes. It partitions, copies this system, writes
+          fstab, hostname, and timezone, builds an initramfs, and installs GRUB.
+        </p>
+        <p>Preview without writing:</p>
+        <div class="command">
+          <code id="dry">vesper-ctl install --dry-run</code>
+          <button type="button" data-copy-target="#dry">Copy</button>
+        </div>
+        <h3>Graphical and dual-boot</h3>
+        <p>
+          The live desktop includes Install VesperOS, which is <code>vesper-install --gui</code>.
+          On UEFI, <code>--alongside</code> uses free space beside Windows and keeps the Windows boot entry.
+          <code>--root-part</code> installs into a partition you choose.
+          <code>--swap 8G</code> adds swap on a whole-disk install, which hibernate needs.
+          The terminal still shows the plan and waits for the target path.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="keys-title">
+        <h2 id="keys-title">Keys</h2>
+        <dl class="keys">
+          <div><dt><kbd>Super</kbd>+<kbd>Enter</kbd></dt><dd>Terminal (foot). Super+T does the same.</dd></div>
+          <div><dt><kbd>Super</kbd>+<kbd>Space</kbd></dt><dd>Launcher (fuzzel). Super+D does the same.</dd></div>
+          <div><dt><kbd>Super</kbd>+<kbd>E</kbd></dt><dd>Files (PCManFM).</dd></div>
+          <div><dt><kbd>Super</kbd>+<kbd>W</kbd></dt><dd>Firefox.</dd></div>
+          <div><dt><kbd>Super</kbd>+<kbd>,</kbd></dt><dd>Settings.</dd></div>
+          <div><dt><kbd>Super</kbd>+<kbd>N</kbd></dt><dd>Notification center.</dd></div>
+          <div><dt><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></dt><dd>Night light.</dd></div>
+          <div><dt><kbd>Super</kbd>+<kbd>B</kbd></dt><dd>Bluetooth.</dd></div>
+          <div><dt><kbd>Super</kbd>+<kbd>L</kbd></dt><dd>Lock.</dd></div>
+          <div><dt><kbd>Super</kbd>+<kbd>Escape</kbd></dt><dd>Power menu: lock, logout, suspend, reboot, shutdown.</dd></div>
+          <div><dt><kbd>Super</kbd>+<kbd>Q</kbd></dt><dd>Close the window.</dd></div>
+          <div><dt><kbd>Super</kbd>+<kbd>F</kbd></dt><dd>Fullscreen.</dd></div>
+          <div><dt><kbd>Super</kbd>+<kbd>1</kbd>…<kbd>9</kbd></dt><dd>Workspaces.</dd></div>
+        </dl>
+      </section>
+
+      <section class="section prose" aria-labelledby="update-title">
+        <h2 id="update-title">Update an install</h2>
+        <p>On a system that is already on disk. Home, accounts, network settings, and the partition layout stay.</p>
+        <div class="command">
+          <code id="update">doas vesper-update</code>
+          <button type="button" data-copy-target="#update">Copy</button>
+        </div>
+        <p>
+          Check first with <code>vesper-update --check</code>. System Update in the launcher runs
+          <code>vesper-gui update</code>. Roll back with <code>doas vesper-update --rollback</code>.
+          The beta channel, reserved for VesperOS 5, is
+          <code>doas vesper-update --channel beta</code>. Returning to stable does not downgrade.
+        </p>
+        <p>After a 4.0.9 update, log out and back in once.</p>
+      </section>
+    </main>
+    <footer class="colophon">
+      <p class="brand-line">VesperOS. On your machine.</p>
+      <p>
+        <a href="/">ai-lab</a>
+        ·
+        <a href="https://github.com/rawanaljarazi-create/vesper-os">Source</a>
+        ·
+        <a href="https://github.com/rawanaljarazi-create/vesper-os/releases">Releases</a>
+      </p>
+    </footer>
+    <script type="module" src="/vesper/release.mjs"></script>
+  </body>
+</html>

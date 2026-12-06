@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10161c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      name="description"
+      content="VesperOS features confirmed in the project repository: Hyprland, a graphical installer, containers, Flatpak, power, Bluetooth, and night light."
+    />
+    <title>Features — VesperOS</title>
+    <link rel="icon" href="/vesper/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..720,20..80,0..1;1,9..144,480..640,30..60,1&family=Outfit:wght@340..640&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vesper/vesper.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+    <header class="top">
+      <a class="word" href="/vesper/">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#17202a" />
+          <path fill="#d5e7f6" d="M16 4.5 18.4 13.6 27.5 16 18.4 18.4 16 27.5 13.6 18.4 4.5 16 13.6 13.6z" />
+        </svg>
+        VesperOS
+      </a>
+      <nav aria-label="VesperOS">
+        <a href="/vesper/">Overview</a>
+        <a href="/vesper/features/" aria-current="page">Features</a>
+        <a href="/vesper/download/">Download</a>
+        <a href="/vesper/install/">Install</a>
+        <a href="/vesper/changelog/">Changelog</a>
+        <a class="parent" href="/">ai-lab</a>
+      </nav>
+    </header>
+    <main id="content">
+      <header class="hero">
+        <p class="mark">On your machine</p>
+        <h1>Features</h1>
+        <p class="lede">
+          The stable desktop, from the VesperOS repository and its release notes.
+          Alpine Linux 3.24, <code>linux-lts</code> 6.18, Hyprland on Wayland.
+        </p>
+      </header>
+
+      <section class="section">
+        <div class="grid two">
+          <article class="card" id="desktop">
+            <h3>Hyprland desktop</h3>
+            <p>
+              Waybar, the foot terminal, and the fuzzel launcher. Firefox, PCManFM, PipeWire,
+              and NetworkManager (<code>nmtui</code> and <code>nmcli</code>). The bar opens the
+              launcher, settings, Wi-Fi, volume, battery, and power.
+            </p>
+          </article>
+          <article class="card" id="look">
+            <h3>Evening look</h3>
+            <p>
+              Dark slate, cool gray, and ice blue. A frosted bar, an on-screen volume and
+              brightness display, a notification center on Super+N, and wallpapers named Dusk,
+              Aurora, Contours, and Glass. Settings keeps the one you pick.
+            </p>
+          </article>
+          <article class="card" id="settings">
+            <h3>Settings</h3>
+            <p>
+              Open Settings from the bar, the launcher, or Super+comma. Appearance, the update
+              channel, and rollback live there. New installs also get a settings button on the bar.
+            </p>
+          </article>
+          <article class="card" id="installer">
+            <h3>Graphical installer</h3>
+            <p>
+              The live desktop offers Install VesperOS (<code>vesper-install --gui</code>).
+              The terminal path is <code>vesper-ctl install</code>. On UEFI it can sit beside
+              an existing Windows install and keep that boot entry. The chosen disk is erased
+              only after you confirm the target.
+            </p>
+          </article>
+          <article class="card" id="containers">
+            <h3>Containers and hotswap</h3>
+            <p>
+              Containers run Alpine, Debian, Ubuntu, Arch, Fedora, and other systems without
+              switching the host to systemd. <code>vesper-ctl container run</code> puts a guest
+              app on the Hyprland desktop. TTY hotswap leaves the host session and opens that
+              container’s own login on a virtual terminal.
+            </p>
+          </article>
+          <article class="card" id="software">
+            <h3>Flatpak and apk</h3>
+            <p>
+              The app store installs Alpine packages and Flatpak apps from Flathub.
+              <code>doas vesper-update --repair</code> can fix the Flathub repo without a full update.
+            </p>
+          </article>
+          <article class="card" id="power">
+            <h3>Suspend, battery, profiles</h3>
+            <p>
+              Suspend is in the power menu (Super+Escape). Hibernate appears when a swap
+              partition is active. Power profiles cover saver, balanced, and performance.
+              The bar shows battery charge, and the lid and sleep key lock the screen before sleep.
+            </p>
+          </article>
+          <article class="card" id="bluetooth">
+            <h3>Bluetooth</h3>
+            <p>
+              BlueZ is installed and the Bluetooth service is on. Super+B, or the bar, scans,
+              pairs, and connects. Headphones switch over through PipeWire.
+            </p>
+          </article>
+          <article class="card" id="night">
+            <h3>Night light</h3>
+            <p>
+              Super+Shift+N, the bar, or the notification center. The tint is a compositor
+              shader, remembered across logins, and it no longer freezes the bar.
+            </p>
+          </article>
+          <article class="card" id="brightness">
+            <h3>Brightness</h3>
+            <p>
+              <code>vesper-backlight</code> restores the saved level at boot, never below 5%,
+              and writes it again at shutdown and when entering a hotswap container. Brightness
+              keys keep working after that hotswap.
+            </p>
+          </article>
+          <article class="card" id="updates">
+            <h3>Updates and rollback</h3>
+            <p>
+              <code>vesper-update --check</code>, then <code>doas vesper-update</code>, or the
+              System Update window. User files, accounts, and the disk layout stay.
+              <code>doas vesper-update --rollback</code> reapplies an earlier release.
+              A notice after login can point at a new version. Nothing installs by itself.
+            </p>
+          </article>
+          <article class="card" id="firmware">
+            <h3>Graphics and firmware</h3>
+            <p>
+              AMD graphics through Mesa, AMD microcode, and Realtek Wi-Fi and Bluetooth firmware
+              are on the image. Secure Boot must be off. The GRUB menu has a safe-graphics entry
+              for a virtual machine without a DRM device.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="colophon">
+      <p class="brand-line">VesperOS. On your machine.</p>
+      <p>
+        <a href="/">ai-lab</a>
+        ·
+        <a href="https://github.com/rawanaljarazi-create/vesper-os">Source</a>
+        ·
+        <a href="https://github.com/rawanaljarazi-create/vesper-os/releases">Releases</a>
+      </p>
+    </footer>
+    <script type="module" src="/vesper/release.mjs"></script>
+  </body>
+</html>
