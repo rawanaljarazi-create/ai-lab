@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10161c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      name="description"
+      content="Stable changelog for VesperOS, an ai-lab project, from 4.0.9 back through the 3.0 container releases."
+    />
+    <title>Changelog — VesperOS</title>
+    <link rel="icon" href="/vesper/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..720,20..80,0..1;1,9..144,480..640,30..60,1&family=Outfit:wght@340..640&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vesper/vesper.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="sky" aria-hidden="true"></div>
+    <header class="top">
+      <a class="word" href="/vesper/">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#17202a" />
+          <path fill="#d5e7f6" d="M16 4.5 18.4 13.6 27.5 16 18.4 18.4 16 27.5 13.6 18.4 4.5 16 13.6 13.6z" />
+        </svg>
+        VesperOS
+      </a>
+      <nav aria-label="VesperOS">
+        <a href="/vesper/">Overview</a>
+        <a href="/vesper/features/">Features</a>
+        <a href="/vesper/download/">Download</a>
+        <a href="/vesper/install/">Install</a>
+        <a href="/vesper/changelog/" aria-current="page">Changelog</a>
+        <a class="parent" href="/">ai-lab</a>
+      </nav>
+    </header>
+    <main id="content">
+      <header class="hero">
+        <p class="mark">Stable channel</p>
+        <h1>Changelog</h1>
+        <p class="lede">
+          Notes from the stable repository, newest first. Every tag is also on
+          <a href="https://github.com/rawanaljarazi-create/vesper-os/releases">GitHub releases</a>.
+        </p>
+      </header>
+
+      <section class="section notes" aria-label="Releases">
+        <article class="note">
+          <h2><a href="https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v4.0.9">4.0.9</a></h2>
+          <p>
+            Waybar no longer goes missing after you log out and back in. PipeWire from the previous
+            login could outlive its sockets, so the new session had no sound server and the volume
+            module froze the bar. <code>vesper-audio</code> replaces those stale daemons, clients no
+            longer autospawn PulseAudio, and <code>vesper-waybar</code> keeps a single bar for the
+            session. Same build as beta 4.0.9 (<code>VESPER_BUILD=e520b924bd04</code>). Log out and in once after updating.
+          </p>
+        </article>
+        <article class="note">
+          <h2><a href="https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v4.0.8">4.0.8</a></h2>
+          <p>
+            Brightness keys keep working after a container hotswap, and the level is remembered
+            across reboots. <code>vesper-backlight</code> restores it at boot, never below 5%, saves
+            it at shutdown and on hotswap, and turns a read-only <code>/sys</code> back to read-write.
+          </p>
+        </article>
+        <article class="note">
+          <h2><a href="https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v4.0.7">4.0.7</a></h2>
+          <p>
+            First stable 4.x (<code>VESPER_BUILD=d0660fbc68e7</code>). New look, notification center,
+            on-screen display, night light, Bluetooth audio, suspend and hibernate, power profiles,
+            update notifications, a graphical and dual-boot installer, containers with TTY hotswap,
+            and rollback. Night light is a compositor shader and no longer deadlocks Waybar.
+          </p>
+        </article>
+        <article class="note">
+          <h2><a href="https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v3.0.6">3.0.6</a></h2>
+          <p>
+            <code>vesper-update</code> gains a stable and a beta channel in
+            <code>/etc/vesper/update-channel</code>. Beta follows
+            <a href="https://github.com/rawanaljarazi-create/vesper-os-beta">vesper-os-beta</a>.
+            Switching back to stable does not downgrade. <code>vesper-ctl channel</code> and the
+            update window can switch channels.
+          </p>
+        </article>
+        <article class="note">
+          <h2><a href="https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v3.0.5">3.0.5</a></h2>
+          <p>
+            <code>container run</code> starts graphical apps as a non-root guest whose user id matches
+            the host, so browser sandboxes work. <code>shell</code> stays root unless you pass
+            <code>--user</code>.
+          </p>
+        </article>
+        <article class="note">
+          <h2><a href="https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v3.0.4">3.0.4</a></h2>
+          <p>
+            A systemd guest gets a private <code>/dev</code>, a read-only <code>/sys</code> and
+            <code>/proc/sys</code>, and its own cgroup namespace. A guest reboot or poweroff cannot
+            take down the host.
+          </p>
+        </article>
+        <article class="note">
+          <h2><a href="https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v3.0.3">3.0.3</a></h2>
+          <p>
+            When an image has no init, <code>start</code> keeps the machine up in minimal mode so
+            <code>shell</code>, <code>run</code>, and <code>stop</code> still work.
+          </p>
+        </article>
+        <article class="note">
+          <h2><a href="https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v3.0.2">3.0.2</a></h2>
+          <p>
+            <code>container create … fedora</code> unpacks official Fedora OCI images. A failed create
+            removes the partial machine directory.
+          </p>
+        </article>
+        <article class="note">
+          <h2><a href="https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v3.0.1">3.0.1</a></h2>
+          <p>
+            <code>container list</code> reports running, in use, or stopped without a password.
+            Container commands are passwordless for <code>wheel</code>.
+          </p>
+        </article>
+        <article class="note">
+          <h2><a href="https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v3.0.0">3.0.0</a></h2>
+          <p>
+            Containers through <code>vesper-ctl container</code>, with the host still on its own init.
+            Guests share the host network, DNS, and timezone. <code>run</code> opens a graphical app
+            on the Hyprland desktop.
+          </p>
+        </article>
+      </section>
+    </main>
+    <footer class="colophon">
+      <p class="brand-line">VesperOS, an ai-lab project</p>
+      <p>
+        <a href="/">ai-lab</a>
+        ·
+        <a href="https://github.com/rawanaljarazi-create/vesper-os">Source</a>
+        ·
+        <a href="https://github.com/rawanaljarazi-create/vesper-os/releases">Releases</a>
+      </p>
+    </footer>
+    <script type="module" src="/vesper/release.mjs"></script>
+  </body>
+</html>

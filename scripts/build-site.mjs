@@ -2,6 +2,7 @@ import { cpSync, mkdirSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeVesperRelease } from "./vesper-release.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -14,6 +15,7 @@ function run(command, args) {
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 cpSync(join(root, "site"), dist, { recursive: true });
+await writeVesperRelease(join(dist, "vesper"));
 
 run("npm", ["run", "build", "-w", "aetherwell", "--", "--base", "/aetherwell/"]);
 run("npm", ["run", "build", "-w", "squishy", "--", "--base", "/squishy/"]);

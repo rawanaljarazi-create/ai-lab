@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="dark" />
     <meta
       name="description"
-      content="Experiments from the ai-lab repo. Eight run in the browser. Shellbox and iOS 16 run on your machine."
+      content="Experiments from the ai-lab repo, and VesperOS, an Alpine desktop. Eight experiments run in the browser. Shellbox and iOS 16 run on your machine."
     />
     <title>ai-lab</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -40,6 +40,7 @@
       <nav aria-label="Page">
         <a href="#experiments">Experiments</a>
         <a href="#run">Run locally</a>
+        <a href="/vesper/">VesperOS</a>
       </nav>
     </header>
 
@@ -57,6 +58,7 @@
               <span class="hl">run in the browser</span>. Shellbox draws a
               Fireworks Mania show inside Garry's Mod and runs on your machine. iOS
               16 is a virtual machine you start on Windows or Linux.
+              <a href="/vesper/">VesperOS</a> is an ai-lab project: an Alpine Linux desktop with Hyprland.
             </p>
             <a class="jump-open" href="#catalog" data-jump aria-haspopup="dialog" aria-controls="jump">
               <span>Jump to an experiment</span>
@@ -82,11 +84,28 @@
         <a href="/procursus/"><span class="n">08</span>Procursus</a>
         <a href="/shellbox/"><span class="n">09</span>Shellbox</a>
         <a href="/ios16/"><span class="n">10</span>iOS 16</a>
+        <a href="/vesper/"><span class="n">OS</span>VesperOS</a>
       </nav>
 
       <hr class="rule" />
 
       <main id="experiments" class="bento">
+        <a class="card vesper project" href="/vesper/">
+          <div class="preview" aria-hidden="true">
+            <span class="horizon"></span>
+            <span class="evening"></span>
+          </div>
+          <div class="copy">
+            <p class="status">ai-lab project</p>
+            <h2>VesperOS</h2>
+            <p>
+              Alpine Linux with a Hyprland desktop. Dark slate, cool gray, and ice blue.
+              A live ISO, a graphical installer, and updates through <code>vesper-update</code>.
+            </p>
+            <span class="go">Open VesperOS</span>
+          </div>
+        </a>
+
         <a class="card feature night" href="/aetherwell/">
           <div class="preview" aria-hidden="true">
             <span class="moon"></span>

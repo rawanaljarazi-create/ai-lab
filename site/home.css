@@ -324,6 +324,11 @@ h1 {
   text-wrap: pretty;
 }
 
+.lede a {
+  color: var(--ink);
+  text-underline-offset: 0.16em;
+}
+
 .hl {
   color: var(--ink);
   font-family: var(--display);
@@ -508,6 +513,7 @@ h1 {
 .phone { --accent: #8fbf9f; }
 .flare { --accent: #ffb05c; }
 .slate { --accent: #e8dfcf; }
+.vesper { --accent: #b7d4ee; }
 
 .preview {
   position: relative;
@@ -952,6 +958,32 @@ h2 {
   background: linear-gradient(180deg, #2a241c, #121018 55%);
 }
 
+.vesper .preview {
+  background:
+    radial-gradient(circle at 22% 30%, rgba(213, 231, 246, 0.16), transparent 28%),
+    linear-gradient(180deg, #243140 0%, #17202a 48%, #10161c 100%);
+}
+
+.horizon {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 32%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(183, 212, 238, 0.85), transparent);
+}
+
+.evening {
+  position: absolute;
+  right: 18%;
+  top: 18%;
+  width: 64px;
+  height: 64px;
+  background: #d5e7f6;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  box-shadow: 0 0 28px rgba(183, 212, 238, 0.45);
+}
+
 .handset {
   position: absolute;
   left: 50%;
@@ -1212,6 +1244,28 @@ dialog.jump {
 }
 
 @media (min-width: 720px) {
+  .feature,
+  .band,
+  .project {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .feature .preview,
+  .band .preview,
+  .project .preview {
+    height: 100%;
+    min-height: 240px;
+  }
+
+  .feature .copy,
+  .band .copy,
+  .project .copy {
+    justify-content: center;
+    padding: 28px;
+  }
+
   .hero {
     padding-top: 48px;
   }
@@ -1223,25 +1277,6 @@ dialog.jump {
 
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .feature,
-  .band {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  }
-
-  .feature .preview,
-  .band .preview {
-    height: 100%;
-    min-height: 240px;
-  }
-
-  .feature .copy,
-  .band .copy {
-    justify-content: center;
-    padding: 28px;
   }
 
   .term li {
@@ -1265,6 +1300,10 @@ dialog.jump {
 
   .bento > .card {
     grid-column: span 2;
+  }
+
+  .bento > .project {
+    grid-column: 1 / -1;
   }
 
   .bento > .feature {
@@ -1313,6 +1352,29 @@ dialog.jump {
     padding: 18px var(--pad) 16px;
   }
 
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: calc(112px + env(safe-area-inset-top));
+  }
+
+  .top {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .top nav {
+    flex: 1 0 100%;
+    gap: 2px 12px;
+    margin-inline: -4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .top nav::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @media (max-width: 520px) {
@@ -1426,6 +1488,7 @@ h1 {
 .index a:nth-child(8) { animation-delay: 0.78s; }
 .index a:nth-child(9) { animation-delay: 0.84s; }
 .index a:nth-child(10) { animation-delay: 0.9s; }
+.index a:nth-child(11) { animation-delay: 0.96s; }
 
 .rule {
   transform-origin: left center;

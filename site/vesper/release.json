@@ -1,0 +1,12 @@
+{
+  "tag": "v4.0.9",
+  "version": "4.0.9",
+  "name": "vesperos-4.0.9-x86_64.iso",
+  "iso": "https://github.com/rawanaljarazi-create/vesper-os/releases/download/v4.0.9/vesperos-4.0.9-x86_64.iso",
+  "shaUrl": "https://github.com/rawanaljarazi-create/vesper-os/releases/download/v4.0.9/vesperos-4.0.9-x86_64.iso.sha256",
+  "sha256": "4514982f661a84c7fb11e98bd827a2898b1e72247b8bb11d4459af292e27df8a",
+  "size": 706840576,
+  "published": "2026-12-06T09:08:21Z",
+  "page": "https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v4.0.9",
+  "source": "fallback"
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10161c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      name="description"
+      content="Download the latest stable VesperOS ISO and its SHA256 checksum. VesperOS is an ai-lab project."
+    />
+    <title>Download — VesperOS</title>
+    <link rel="icon" href="/vesper/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..720,20..80,0..1;1,9..144,480..640,30..60,1&family=Outfit:wght@340..640&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/vesper/vesper.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="sky" aria-hidden="true"></div>
+    <header class="top">
+      <a class="word" href="/vesper/">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#17202a" />
+          <path fill="#d5e7f6" d="M16 4.5 18.4 13.6 27.5 16 18.4 18.4 16 27.5 13.6 18.4 4.5 16 13.6 13.6z" />
+        </svg>
+        VesperOS
+      </a>
+      <nav aria-label="VesperOS">
+        <a href="/vesper/">Overview</a>
+        <a href="/vesper/features/">Features</a>
+        <a href="/vesper/download/" aria-current="page">Download</a>
+        <a href="/vesper/install/">Install</a>
+        <a href="/vesper/changelog/">Changelog</a>
+        <a class="parent" href="/">ai-lab</a>
+      </nav>
+    </header>
+    <main id="content">
+      <header class="hero">
+        <p class="mark">Stable channel</p>
+        <h1>Download</h1>
+        <p class="lede">
+          The hybrid BIOS and UEFI image for 64-bit x86. This page reads the latest stable
+          release from GitHub, and stays on 4.0.9 if that request fails.
+        </p>
+        <div class="actions">
+          <a
+            class="button"
+            data-vesper-href="iso"
+            href="https://github.com/rawanaljarazi-create/vesper-os/releases/download/v4.0.9/vesperos-4.0.9-x86_64.iso"
+          >Download <span data-vesper-text="version">4.0.9</span></a>
+          <a class="quiet" href="/vesper/install/">How to flash it</a>
+        </div>
+      </header>
+
+      <section class="section" aria-labelledby="file-title">
+        <h2 id="file-title">Image and checksum</h2>
+        <div class="file">
+          <p class="label">File</p>
+          <p data-vesper-text="name">vesperos-4.0.9-x86_64.iso</p>
+          <p class="label">Size and date</p>
+          <p><span data-vesper-text="sizeLabel">674.1 MiB</span> · <span data-vesper-text="dateLabel">6 Dec 2026</span></p>
+          <p class="label">SHA256</p>
+          <code class="hash" id="sha256" data-vesper-text="sha256">4514982f661a84c7fb11e98bd827a2898b1e72247b8bb11d4459af292e27df8a</code>
+          <div class="links">
+            <a
+              data-vesper-href="shaUrl"
+              href="https://github.com/rawanaljarazi-create/vesper-os/releases/download/v4.0.9/vesperos-4.0.9-x86_64.iso.sha256"
+            >SHA256 file</a>
+            <a
+              data-vesper-href="page"
+              href="https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v4.0.9"
+            >Release notes</a>
+            <a href="https://github.com/rawanaljarazi-create/vesper-os/releases">All stable releases</a>
+          </div>
+          <p data-vesper-text="sourceLabel">Showing VesperOS 4.0.9. A live lookup did not replace it.</p>
+        </div>
+      </section>
+
+      <section class="section prose" aria-labelledby="verify-title">
+        <h2 id="verify-title">Verify</h2>
+        <p>After the ISO and the checksum file are in the same folder:</p>
+        <div class="command">
+          <code id="verify" data-vesper-text="verify">sha256sum -c vesperos-4.0.9-x86_64.iso.sha256</code>
+          <button type="button" data-copy-target="#verify">Copy</button>
+        </div>
+      </section>
+
+      <section class="section prose" aria-labelledby="channels-title">
+        <h2 id="channels-title">Stable and beta</h2>
+        <p>
+          This download follows
+          <a href="https://github.com/rawanaljarazi-create/vesper-os">vesper-os</a>,
+          the stable repository. The beta channel is
+          <a href="https://github.com/rawanaljarazi-create/vesper-os-beta">vesper-os-beta</a>,
+          reserved for VesperOS 5. On an installed system,
+          <code>doas vesper-update --channel beta</code> follows that repository.
+          Switching back to stable does not downgrade.
+        </p>
+        <p>
+          The previous stable release,
+          <a href="https://github.com/rawanaljarazi-create/vesper-os/releases/tag/v3.0.6">3.0.6</a>,
+          remains available.
+        </p>
+      </section>
+    </main>
+    <footer class="colophon">
+      <p class="brand-line">VesperOS, an ai-lab project</p>
+      <p>
+        <a href="/">ai-lab</a>
+        ·
+        <a href="https://github.com/rawanaljarazi-create/vesper-os">Source</a>
+        ·
+        <a href="https://github.com/rawanaljarazi-create/vesper-os/releases">Releases</a>
+      </p>
+    </footer>
+    <script type="module" src="/vesper/release.mjs"></script>
+  </body>
+</html>
