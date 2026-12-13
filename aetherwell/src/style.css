@@ -95,7 +95,8 @@ body {
   font-family: "Segoe UI", sans-serif;
 }
 
-h1 {
+h1,
+#win-card h2 {
   margin: 0 0 10px;
   font-weight: 500;
   font-size: 42px;
@@ -180,7 +181,8 @@ body[data-client="phone"] #title-card {
   pointer-events: auto;
 }
 
-body[data-client="phone"] h1 {
+body[data-client="phone"] h1,
+body[data-client="phone"] #win-card h2 {
   font-size: 34px;
 }
 
