@@ -22,6 +22,8 @@
     { "source": "/procursus/", "destination": "/procursus/index.html" },
     { "source": "/placebo", "destination": "/placebo/index.html" },
     { "source": "/placebo/", "destination": "/placebo/index.html" },
+    { "source": "/asset-flip", "destination": "/asset-flip/index.html" },
+    { "source": "/asset-flip/", "destination": "/asset-flip/index.html" },
     { "source": "/ios16", "destination": "/ios16/index.html" },
     { "source": "/ios16/", "destination": "/ios16/index.html" },
     { "source": "/shellbox", "destination": "/shellbox/index.html" },

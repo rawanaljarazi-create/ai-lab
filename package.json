@@ -11,7 +11,8 @@
     "physics",
     "typing",
     "procursus",
-    "placebo"
+    "placebo",
+    "asset-flip"
   ],
   "scripts": {
     "dev": "npm run dev -w aetherwell --",
@@ -24,7 +25,8 @@
     "dev:typing": "npm run dev -w typing --",
     "dev:procursus": "npm run dev -w procursus --",
     "dev:placebo": "npm run dev -w placebo --",
-    "build": "npm run build -w aetherwell && npm run build -w squishy && npm run build -w flappy && npm run build -w beats && npm run build -w pixel && npm run build -w physics && npm run build -w typing && npm run build -w procursus && npm run build -w placebo",
+    "dev:asset-flip": "npm run dev -w asset-flip --",
+    "build": "npm run build -w aetherwell && npm run build -w squishy && npm run build -w flappy && npm run build -w beats && npm run build -w pixel && npm run build -w physics && npm run build -w typing && npm run build -w procursus && npm run build -w placebo && npm run build -w asset-flip",
     "build:aetherwell": "npm run build -w aetherwell",
     "build:squishy": "npm run build -w squishy",
     "build:flappy": "npm run build -w flappy",
@@ -34,9 +36,10 @@
     "build:typing": "npm run build -w typing",
     "build:procursus": "npm run build -w procursus",
     "build:placebo": "npm run build -w placebo",
+    "build:asset-flip": "npm run build -w asset-flip",
     "build:site": "node scripts/build-site.mjs",
     "preview:site": "vite preview --outDir dist --port 4170 --host 0.0.0.0 --strictPort",
-    "test": "node --test site/test/*.test.mjs aetherwell/test/*.test.mjs flappy/test/*.test.mjs beats/test/*.test.mjs pixel/test/*.test.mjs physics/test/*.test.mjs typing/test/*.test.mjs procursus/test/*.test.mjs placebo/test/*.test.mjs && python3 ios16/test/test_touch.py"
+    "test": "node --test site/test/*.test.mjs aetherwell/test/*.test.mjs flappy/test/*.test.mjs beats/test/*.test.mjs pixel/test/*.test.mjs physics/test/*.test.mjs typing/test/*.test.mjs procursus/test/*.test.mjs placebo/test/*.test.mjs asset-flip/test/*.test.mjs && python3 ios16/test/test_touch.py"
   },
   "devDependencies": {
     "vite": "^5.4.10"

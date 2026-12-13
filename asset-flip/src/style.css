@@ -1,0 +1,225 @@
+:root {
+  color-scheme: dark;
+  --ink: #f4efe6;
+  --muted: rgba(244, 239, 230, 0.72);
+  --line: rgba(244, 239, 230, 0.22);
+  --panel: rgba(16, 12, 8, 0.72);
+  font-family: Outfit, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #120c08;
+  color: var(--ink);
+}
+
+body {
+  min-height: 100dvh;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#view {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+
+.bar, .hint, .dock, #manifest, #touch button, #stick, #look {
+  pointer-events: auto;
+}
+
+.bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 920px;
+}
+
+.lab, .badge, .dock, #manifest, .hint {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.lab {
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0 14px;
+  font-weight: 560;
+}
+
+.titles h1 {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.titles p, .hint, .badge, .dock, #manifest {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.badge {
+  margin-left: auto;
+  padding: 10px 12px;
+  color: #f0c27a;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.hint {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  padding: 10px 12px;
+  max-width: 280px;
+}
+
+body[data-client="phone"] .desktop-hint,
+body:not([data-client="phone"]) .phone-hint,
+body:not([data-client="phone"]) #touch {
+  display: none;
+}
+
+.dock {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: min(320px, calc(100vw - 24px));
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+#clock { color: var(--ink); }
+
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #e2a45a;
+  min-height: 44px;
+}
+
+#presets, .toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  padding: 0 12px;
+}
+
+button[aria-pressed="true"] {
+  background: #e2a45a;
+  color: #1a1008;
+  border-color: transparent;
+}
+
+#manifest {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  top: max(72px, calc(env(safe-area-inset-top) + 60px));
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(60dvh, 520px);
+  overflow: auto;
+  padding: 0 12px 12px;
+}
+
+summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+#receipt { display: grid; gap: 12px; }
+#receipt ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.asset-name { margin: 0; color: var(--ink); }
+.asset-meta, .asset-note { margin: 2px 0 0; font-size: 0.82rem; }
+#receipt a { color: #f0c27a; }
+
+#touch {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 46dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  pointer-events: none;
+}
+
+#stick, #look {
+  pointer-events: auto;
+  align-self: end;
+  width: 128px;
+  height: 128px;
+  margin: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(16, 12, 8, 0.35);
+  position: relative;
+}
+
+#look { justify-self: end; background: transparent; }
+
+#knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-radius: 50%;
+  background: rgba(244, 239, 230, 0.85);
+}
+
+#jump {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(150px + env(safe-area-inset-bottom));
+  pointer-events: auto;
+}
+
+body.shot #hud,
+body.shot #touch { display: none; }
+
+@media (max-width: 720px) {
+  .bar { flex-wrap: wrap; }
+  .badge { margin-left: 0; }
+  .dock { position: static; margin-top: 8px; }
+  #manifest { position: static; margin-top: 8px; max-height: 32dvh; }
+  .hint { display: none; }
+  body[data-client="phone"] .phone-hint { display: block; position: static; margin-top: 8px; }
+}

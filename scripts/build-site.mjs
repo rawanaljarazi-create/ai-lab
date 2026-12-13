@@ -26,6 +26,7 @@ run("npm", ["run", "build", "-w", "physics", "--", "--base", "/physics/"]);
 run("npm", ["run", "build", "-w", "typing", "--", "--base", "/typing/"]);
 run("npm", ["run", "build", "-w", "procursus", "--", "--base", "/procursus/"]);
 run("npm", ["run", "build", "-w", "placebo", "--", "--base", "/placebo/"]);
+run("npm", ["run", "build", "-w", "asset-flip", "--", "--base", "/asset-flip/"]);
 
 cpSync(join(root, "aetherwell/dist"), join(dist, "aetherwell"), { recursive: true });
 cpSync(join(root, "squishy/dist"), join(dist, "squishy"), { recursive: true });
@@ -36,3 +37,4 @@ cpSync(join(root, "physics/dist"), join(dist, "physics"), { recursive: true });
 cpSync(join(root, "typing/dist"), join(dist, "typing"), { recursive: true });
 cpSync(join(root, "procursus/dist"), join(dist, "procursus"), { recursive: true });
 cpSync(join(root, "placebo/dist"), join(dist, "placebo"), { recursive: true });
+cpSync(join(root, "asset-flip/dist"), join(dist, "asset-flip"), { recursive: true });

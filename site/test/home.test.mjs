@@ -17,6 +17,7 @@ const routes = [
   "/procursus/",
   "/shellbox/",
   "/ios16/",
+  "/asset-flip/",
 ];
 
 test("homepage links every experiment", () => {
@@ -37,6 +38,7 @@ test("homepage keeps the Procursus archive note and the local commands", () => {
     "dev:physics",
     "dev:typing",
     "dev:procursus",
+    "dev:asset-flip",
   ]) {
     assert.ok(home.includes(script), script);
   }
@@ -106,6 +108,7 @@ test("local commands sit in a copyable panel", () => {
     "dev:physics",
     "dev:typing",
     "dev:procursus",
+    "dev:asset-flip",
   ]) {
     assert.ok(home.includes(`data-copy="npm run ${script}"`), script);
   }

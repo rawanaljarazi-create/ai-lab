@@ -514,6 +514,7 @@ h1 {
 .flare { --accent: #ffb05c; }
 .slate { --accent: #e8dfcf; }
 .vesper { --accent: #b7d4ee; }
+.golden { --accent: #e2a45a; }
 
 .preview {
   position: relative;
@@ -1243,10 +1244,69 @@ dialog.jump {
   }
 }
 
+.golden .preview {
+  background: linear-gradient(#f3c99a 0%, #d97845 38%, #6d8f62 38%, #243024 72%, #1a1612 100%);
+}
+
+.golden .sunorb,
+.golden .haze,
+.golden .ridge,
+.golden .shore,
+.golden .grove {
+  position: absolute;
+  display: block;
+}
+
+.golden .sunorb {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffe3b0;
+  left: 18%;
+  top: 16%;
+}
+
+.golden .haze {
+  left: 8%;
+  top: 22%;
+  width: 120px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 214, 160, 0.45);
+}
+
+.golden .ridge {
+  left: 0;
+  right: 0;
+  bottom: 28%;
+  height: 28%;
+  background: #3d4a3a;
+  clip-path: polygon(0 70%, 18% 20%, 34% 55%, 52% 8%, 70% 48%, 100% 18%, 100% 100%, 0 100%);
+}
+
+.golden .shore {
+  left: 8%;
+  right: 20%;
+  bottom: 10%;
+  height: 18%;
+  border-radius: 50%;
+  background: #2f6f78;
+}
+
+.golden .grove {
+  width: 18px;
+  height: 42px;
+  right: 16%;
+  bottom: 22%;
+  background: #1c3324;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
 @media (min-width: 720px) {
   .feature,
   .band,
-  .project {
+  .project,
+  .showcase {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -1254,14 +1314,16 @@ dialog.jump {
 
   .feature .preview,
   .band .preview,
-  .project .preview {
+  .project .preview,
+  .showcase .preview {
     height: 100%;
     min-height: 240px;
   }
 
   .feature .copy,
   .band .copy,
-  .project .copy {
+  .project .copy,
+  .showcase .copy {
     justify-content: center;
     padding: 28px;
   }
@@ -1302,7 +1364,8 @@ dialog.jump {
     grid-column: span 2;
   }
 
-  .bento > .project {
+  .bento > .project,
+  .bento > .showcase {
     grid-column: 1 / -1;
   }
 
