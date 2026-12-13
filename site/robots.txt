@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /placebo
+Disallow: /placebo/
+
+Sitemap: https://ai-lab-zeta-lyart.vercel.app/sitemap.xml

@@ -38,7 +38,7 @@ app.innerHTML = `
   <header class="top">
     <div class="brand">
       <a href="/">ai-lab</a>
-      <strong>Procursus</strong>
+      <h1>Procursus</h1>
     </div>
     <div class="switch" role="tablist" aria-label="View">
       <button type="button" id="show-term" role="tab" aria-selected="true">Terminal</button>
